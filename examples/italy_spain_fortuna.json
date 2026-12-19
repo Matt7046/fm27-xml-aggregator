@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "primary": "italia",
+  "output": "../output/TEST_Italia_Spagna_Fortuna_aggregato.xml",
+  "sources": [
+    {
+      "name": "italia",
+      "path": "../../fm27-italian-youth-revolution/FM27 – Italian Youth Revolution  Playable U23, U20 & U18 League.xml",
+      "rules": "all",
+      "db_changes": true
+    },
+    {
+      "name": "spagna",
+      "path": "../../fm27-italian-youth-revolution/Experiments/TEST_Italia_Spagna_CDFortuna_senza_scambi_Primera_Segunda.xml",
+      "rules": {"start": 0, "stop": 14},
+      "db_changes": false
+    }
+  ]
+}
