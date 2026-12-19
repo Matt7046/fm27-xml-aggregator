@@ -1,5 +1,7 @@
 # Aggregatore XML FM27
 
+**Italiano** · [English](README.en.md)
+
 Programma locale per unire **regole avanzate e modifiche al database** esportate dall'Editor di Football Manager 27 in un solo XML. Accetta un numero arbitrario di fonti: nazioni, regole continentali o internazionali, purché siano esportate nel formato XML dell'Editor. Usa solo Python 3 e la libreria standard.
 
 ## Condizioni prima dell'unione
@@ -8,14 +10,16 @@ Programma locale per unire **regole avanzate e modifiche al database** esportate
 2. Controlla che le fonti **non modifichino le stesse regole o gli stessi campi del database**. Il programma blocca le collisioni che riesce a identificare: stesso ID competizione o nazione tra fonti, stesso campo dello stesso record del database, oppure record identici senza un ID riconoscibile. Per le regole aggregate e i riferimenti indiretti serve comunque una revisione manuale.
 3. Usa copie sperimentali. L'aggregatore non modifica gli XML sorgente e rifiuta di sovrascriverli come output.
 
-La verifica dell'XML **aggregato** nell'Editor riguarda soltanto il `rule_group` principale scelto nel manifest (nazione, continente o gruppo internazionale). Un esito positivo non verifica le altre nazioni. Nel gioco va avviata una nuova carriera per controllare che le regole delle altre fonti vengano applicate. La prova Italia–Spagna ha confermato il funzionamento dell'aggregazione: con l'Italia davanti, le regole italiane sono passate 7/7 e C.D. Fortuna è comparso nella massima divisione spagnola nella prova in gioco riferita dall'autore.
+La verifica dell'XML **aggregato** nell'Editor riguarda soltanto il gruppo delle regole principale scelto nel manifest (nazione, continente o gruppo internazionale). Un esito positivo non verifica le altre nazioni. Nel gioco va avviata una nuova carriera per controllare che le regole delle altre fonti vengano applicate. La prova Italia–Spagna ha confermato il funzionamento dell'aggregazione: con l'Italia davanti, le regole italiane sono passate 7/7 e C.D. Fortuna è comparso nella massima divisione spagnola nella prova in gioco riferita dall'autore.
 
 ## Uso
+
+Su Windows puoi fare doppio clic su [Avvia aggregatore.bat](Avvia%20aggregatore.bat) per scegliere il manifest con una finestra in italiano. [Launch aggregator.bat](Launch%20aggregator.bat) offre la stessa finestra in inglese. Puoi anche trascinare un manifest su uno dei due BAT. È necessario Python 3; i launcher cercano `py -3` e poi `python`.
 
 Modifica o copia il manifest JSON in `examples/`. I percorsi relativi sono risolti rispetto alla cartella del manifest.
 
 ```powershell
-cd D:\progetti\fm27-xml-aggregator
+cd fm27-xml-aggregator
 python -m fm27_xml_aggregator examples\italy_spain_fortuna.json
 ```
 

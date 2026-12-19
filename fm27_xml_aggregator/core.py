@@ -22,6 +22,10 @@ class AggregationError(ValueError):
     """The manifest or an XML source cannot be merged safely."""
 
 
+class ExistingOutputError(AggregationError):
+    """An output already exists and needs an explicit overwrite choice."""
+
+
 GROUP_IDS = ("rule_group", "continent_rule_group", "international_rule_group")
 DIRECT_RECORD = re.compile(rb"(?ms)^\t\t<record>.*?^\t\t</record>")
 
@@ -294,7 +298,7 @@ def build(manifest_path: Path, *, overwrite: bool = False) -> dict[str, Any]:
     if any(output == source.path or report_path == source.path for source in sources):
         raise AggregationError("Output cannot overwrite an input XML")
     if not overwrite and (output.exists() or report_path.exists()):
-        raise AggregationError("Output already exists; use --overwrite to replace this trial")
+        raise ExistingOutputError("Output already exists; use --overwrite to replace this trial")
 
     newline = b"\r\n" if b"\r\n" in primary.data else b"\n"
     rules = [raw for source in ordered for raw in source.selected_rules]
