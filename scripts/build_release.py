@@ -20,7 +20,7 @@ FILES = [
 
 
 def main() -> int:
-    version = sys.argv[1] if len(sys.argv) > 1 else "v0.1.0"
+    version = sys.argv[1] if len(sys.argv) > 1 else "v0.1.1"
     if not version.startswith("v") or any(c not in "0123456789.v" for c in version):
         raise ValueError("Version must look like v0.1.0")
     archive = ROOT / "dist" / f"FM27-XML-Aggregator-{version}.zip"

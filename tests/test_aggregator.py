@@ -36,6 +36,12 @@ def sample_xml(nation: int, competition: int, change: str, *, verified: bool = T
     return content.encode("utf-8")
 
 
+def empty_changes(xml: bytes) -> bytes:
+    start = xml.index(b'\t<list id="db_changes">')
+    end = xml.index(b'\t</list>\r\n', start) + len(b'\t</list>\r\n')
+    return xml[:start] + b'\t<list id="db_changes"/>\r\n' + xml[end:]
+
+
 class AggregatorTests(unittest.TestCase):
     def setUp(self) -> None:
         self.tmp = tempfile.TemporaryDirectory()
@@ -75,6 +81,21 @@ class AggregatorTests(unittest.TestCase):
         report = build(self.write_manifest(spain_rules={"start": 0, "stop": 1}, spain_changes=False))
         self.assertEqual(report["advanced_rules"], 2)
         self.assertEqual(report["database_changes"], 1)
+
+    def test_self_closing_empty_database_changes_in_secondary_export(self) -> None:
+        (self.directory / "spain.xml").write_bytes(empty_changes(sample_xml(796, 67, "200")))
+        report = build(self.write_manifest())
+        root = ET.fromstring((self.directory / "merged.xml").read_bytes())
+        self.assertEqual(report["advanced_rules"], 2)
+        self.assertEqual(report["database_changes"], 1)
+        self.assertEqual(len(root.find('./list[@id="db_changes"]')), 1)
+
+    def test_self_closing_empty_database_changes_in_primary_export(self) -> None:
+        (self.directory / "italy.xml").write_bytes(empty_changes(sample_xml(776, 32, "100")))
+        report = build(self.write_manifest())
+        root = ET.fromstring((self.directory / "merged.xml").read_bytes())
+        self.assertEqual(report["database_changes"], 1)
+        self.assertEqual(len(root.find('./list[@id="db_changes"]')), 1)
 
     def test_colliding_rule_is_rejected(self) -> None:
         (self.directory / "spain.xml").write_bytes(sample_xml(796, 32, "200"))

@@ -35,6 +35,7 @@ class Section:
     body_start: int
     body_end: int
     records: tuple[bytes, ...]
+    self_closing: bool = False
 
 
 @dataclass(frozen=True)
@@ -58,6 +59,13 @@ def _section(data: bytes, root: ET.Element, list_id: str, *, optional: bool = Fa
     if not start_matches:
         if optional and element is None:
             return None
+        if optional and element is not None and len(element) == 0:
+            empty_matches = list(re.finditer(
+                rb'(?m)^\t<list id="' + token + rb'"[ \t]*/>[ \t]*(?:\r?\n|$)', data
+            ))
+            if len(empty_matches) == 1:
+                match = empty_matches[0]
+                return Section(match.start(), match.end(), (), self_closing=True)
         raise AggregationError(f"Missing top-level <list id={list_id!r}> in FM Editor XML")
     if len(start_matches) != 1 or element is None:
         raise AggregationError(f"Ambiguous top-level {list_id} list")
@@ -237,6 +245,9 @@ def _replace_section(data: bytes, list_id: str, records: list[bytes], newline: b
             raise AggregationError("Missing root closing tag")
         new_list = b'\t<list id="db_changes">' + newline + rendered + b'\t</list>' + newline
         return data[:end] + new_list + data[end:]
+    if section.self_closing:
+        new_list = b'\t<list id="db_changes">' + newline + rendered + b'\t</list>' + newline
+        return data[:section.body_start] + new_list + data[section.body_end:]
     return data[:section.body_start] + rendered + data[section.body_end:]
 
 

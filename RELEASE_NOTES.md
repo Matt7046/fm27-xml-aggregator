@@ -1,3 +1,15 @@
+# FM27 XML Aggregator v0.1.1
+
+## Italiano
+
+Corretto il caricamento degli XML esportati dall'Editor con una lista vuota di modifiche al database (`<list id="db_changes"/>`). Questi file ora possono essere usati sia come fonte principale sia come fonte aggiuntiva. Nessun cambiamento alle regole o ai record aggregati.
+
+## English
+
+Fixed loading Editor XML exports with an empty database changes list (`<list id="db_changes"/>`). These files now work as either the primary or an additional source. Aggregated rules and records are unchanged.
+
+---
+
 # FM27 XML Aggregator v0.1.0
 
 ## Italiano

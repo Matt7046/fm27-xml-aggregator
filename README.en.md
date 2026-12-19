@@ -4,7 +4,7 @@
 
 A local tool for combining **advanced rules and database changes** exported from the Football Manager 27 Pre-Game Editor into one XML file. It accepts any number of national, continental, or international rule sources in the Editor's XML format. It uses Python 3 and the standard library only.
 
-**Download:** [v0.1.0 ZIP package](https://github.com/Matt7046/fm27-xml-aggregator/releases/download/v0.1.0/FM27-XML-Aggregator-v0.1.0.zip). Extract it to a folder before running a BAT launcher. Python 3 is required.
+**Download:** [v0.1.1 ZIP package](https://github.com/Matt7046/fm27-xml-aggregator/releases/download/v0.1.1/FM27-XML-Aggregator-v0.1.1.zip). Extract it to a folder before running a BAT launcher. Python 3 is required.
 
 ## Before merging
 

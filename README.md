@@ -4,7 +4,7 @@
 
 Programma locale per unire **regole avanzate e modifiche al database** esportate dall'Editor di Football Manager 27 in un solo XML. Accetta un numero arbitrario di fonti: nazioni, regole continentali o internazionali, purché siano esportate nel formato XML dell'Editor. Usa solo Python 3 e la libreria standard.
 
-**Download:** [pacchetto ZIP v0.1.0](https://github.com/Matt7046/fm27-xml-aggregator/releases/download/v0.1.0/FM27-XML-Aggregator-v0.1.0.zip). Estrailo in una cartella prima di avviare il BAT. È necessario Python 3.
+**Download:** [pacchetto ZIP v0.1.1](https://github.com/Matt7046/fm27-xml-aggregator/releases/download/v0.1.1/FM27-XML-Aggregator-v0.1.1.zip). Estrailo in una cartella prima di avviare il BAT. È necessario Python 3.
 
 ## Condizioni prima dell'unione
 
