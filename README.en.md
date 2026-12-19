@@ -4,6 +4,8 @@
 
 A local tool for combining **advanced rules and database changes** exported from the Football Manager 27 Pre-Game Editor into one XML file. It accepts any number of national, continental, or international rule sources in the Editor's XML format. It uses Python 3 and the standard library only.
 
+**Download:** [v0.1.0 ZIP package](https://github.com/Matt7046/fm27-xml-aggregator/releases/download/v0.1.0/FM27-XML-Aggregator-v0.1.0.zip). Extract it to a folder before running a BAT launcher. Python 3 is required.
+
 ## Before merging
 
 1. **Verify each XML independently** in the Editor. Start from a clean database each time, import one XML, save its FMF, verify all available rules, and save the FMF again. Keep the XML exported from that check.
@@ -15,6 +17,8 @@ After merging, the Editor can verify **only the primary rule group** selected in
 ## Run on Windows
 
 Double-click [Launch aggregator.bat](Launch%20aggregator.bat) for an English file picker, or [Avvia aggregatore.bat](Avvia%20aggregatore.bat) for an Italian one. Select a manifest JSON file. You can also drag a manifest onto either BAT file. **Python 3 must be installed**; the launchers look for `py -3` and then `python`.
+
+To get started, copy the [manifest template](examples/manifest.template.json), edit the names and paths of your verified XML files, and select the manifest with the launcher. The [Italy–Spain example](examples/italy_spain_fortuna.json) also requires the mod repository in a sibling folder.
 
 For command-line use:
 

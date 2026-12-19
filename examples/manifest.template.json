@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "primary": "first-nation",
+  "output": "../output/merged.xml",
+  "sources": [
+    {
+      "name": "first-nation",
+      "path": "first-nation.xml",
+      "rules": "all",
+      "db_changes": true
+    },
+    {
+      "name": "second-nation",
+      "path": "second-nation.xml",
+      "rules": "all",
+      "db_changes": true
+    }
+  ]
+}

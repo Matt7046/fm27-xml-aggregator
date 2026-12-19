@@ -4,6 +4,8 @@
 
 Programma locale per unire **regole avanzate e modifiche al database** esportate dall'Editor di Football Manager 27 in un solo XML. Accetta un numero arbitrario di fonti: nazioni, regole continentali o internazionali, purché siano esportate nel formato XML dell'Editor. Usa solo Python 3 e la libreria standard.
 
+**Download:** [pacchetto ZIP v0.1.0](https://github.com/Matt7046/fm27-xml-aggregator/releases/download/v0.1.0/FM27-XML-Aggregator-v0.1.0.zip). Estrailo in una cartella prima di avviare il BAT. È necessario Python 3.
+
 ## Condizioni prima dell'unione
 
 1. Importa **ogni XML separatamente** nell'Editor, partendo ogni volta da un database pulito. Salva il relativo FMF, verifica tutte le regole disponibili, poi risalva il FMF. Conserva l'XML esportato da quella prova.
@@ -16,7 +18,7 @@ La verifica dell'XML **aggregato** nell'Editor riguarda soltanto il gruppo delle
 
 Su Windows puoi fare doppio clic su [Avvia aggregatore.bat](Avvia%20aggregatore.bat) per scegliere il manifest con una finestra in italiano. [Launch aggregator.bat](Launch%20aggregator.bat) offre la stessa finestra in inglese. Puoi anche trascinare un manifest su uno dei due BAT. È necessario Python 3; i launcher cercano `py -3` e poi `python`.
 
-Modifica o copia il manifest JSON in `examples/`. I percorsi relativi sono risolti rispetto alla cartella del manifest.
+Per iniziare, copia [il modello di manifest](examples/manifest.template.json), modifica i nomi e i percorsi degli XML verificati e poi scegli il manifest con il BAT. I percorsi relativi sono risolti rispetto alla cartella del manifest. L'[esempio Italia–Spagna](examples/italy_spain_fortuna.json) richiede anche il repository della mod nella cartella accanto a questo progetto.
 
 ```powershell
 cd fm27-xml-aggregator
